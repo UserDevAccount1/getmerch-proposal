@@ -1,0 +1,6 @@
+:HL["/getmerch-proposal/_next/static/chunks/1n32kpu0dgw07.css","style"]
+:HL["/getmerch-proposal/_next/static/chunks/0fxi_h-xzasxo.css","style"]
+:HL["/getmerch-proposal/_next/static/chunks/0lon859vb8hs4.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"oiRgdnwxg9kqoHQ6Pl0yy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
