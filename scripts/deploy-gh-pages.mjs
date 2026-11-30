@@ -10,8 +10,9 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).name;
 const sh = (cmd) => execSync(cmd, { cwd: root, encoding: "utf8" }).trim();
-const token = sh("gh auth token");
-const owner = process.env.GH_OWNER || sh("gh api user -q .login");
+// Always publishes as UserDevAccount1 (override with GH_OWNER), whichever gh account is active.
+const owner = process.env.GH_OWNER || "UserDevAccount1";
+const token = sh(`gh auth token -h github.com -u ${owner}`);
 const SOURCE_IGNORE = new Set(["node_modules", ".next", "out", ".git", ".env", ".env.local", "tsconfig.tsbuildinfo", "next-env.d.ts", "AGENTS.md", "CLAUDE.md"]);
 
 async function api(method, path, body) {

@@ -20,8 +20,14 @@ npm run build      # static export to ./out
 ```
 
 ## Deploy
-Pushing to `main` runs `.github/workflows/deploy.yml` (GitHub Pages via Actions).
-Without local git: `node scripts/deploy-gh-pages.mjs source` pushes source via the GitHub API using the `gh` login;
-`npm run deploy` builds and publishes `./out` to the `gh-pages` branch.
+Hosted on **UserDevAccount1** GitHub Pages, served from the `gh-pages` branch:
+https://userdevaccount1.github.io/getmerch-proposal/
+
+GitHub Actions is unavailable on this account (billing lock), so deploy from this machine. No local git is needed; the script uses the `UserDevAccount1` login in `gh`:
+```bash
+npm run deploy                                         # build + publish ./out to gh-pages
+node scripts/deploy-gh-pages.mjs source "message"      # push source to main
+```
+`.github/workflows/deploy.yml` is kept for when Actions is available again.
 
 All names, prices and dates in the deck are illustrative examples.
